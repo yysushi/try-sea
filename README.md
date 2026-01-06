@@ -37,3 +37,4 @@ Build procedure (with Playwright MCP)
    ./myapp @playwright/mcp@latest
    ./myapp @playwright/mcp@latest --help
    ./myapp @playwright/mcp@latest --port 8931
+   ./myapp @modelcontextprotocol/server-filesystem@latest --help

@@ -6,11 +6,14 @@ const packageSpec = args.shift();
 
 const supportedPackages = new Map([
   ['@playwright/mcp@latest', { name: '@playwright/mcp', bin: 'cli.js' }],
+  ['@modelcontextprotocol/server-filesystem@latest', { name: '@modelcontextprotocol/server-filesystem', bin: 'cli.js' }],
 ]);
 
 const target = supportedPackages.get(packageSpec);
 if (!target) {
-  console.error('Unsupported package. Supported: @playwright/mcp@latest');
+  console.error(
+    'Unsupported package. Supported: @playwright/mcp@latest, @modelcontextprotocol/server-filesystem@latest'
+  );
   process.exit(1);
 }
 
