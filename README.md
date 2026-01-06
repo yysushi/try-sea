@@ -16,7 +16,7 @@ codesign --force --deep --sign - ./myapp
 $ uname -a
 Darwin something.. 24.6.0 Darwin Kernel Version 24.6.0: Mon Aug 11 21:16:31 PDT 2025; root:xnu-11417.140.69.701.11~1/RELEASE_ARM64_T6030 arm64 Darwin
 
-Build procedure (with playwright-mcp)
+Build procedure (with Playwright MCP)
 
 1) Install dependencies:
    npm install
@@ -33,5 +33,7 @@ Build procedure (with playwright-mcp)
      --macho-segment-name NODE_SEA
    codesign --force --deep --sign - ./myapp
 
-4) Run:
+4) Run as an MCP server (stdio by default):
    ./myapp
+   ./myapp --help
+   ./myapp --port 8931

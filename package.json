@@ -3,6 +3,6 @@
   "private": true,
   "type": "commonjs",
   "dependencies": {
-    "playwright-mcp": "github:microsoft/playwright-mcp"
+    "@playwright/mcp": "github:microsoft/playwright-mcp"
   }
 }
