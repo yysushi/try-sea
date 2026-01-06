@@ -1,10 +1,22 @@
 const { spawn } = require('child_process');
 const path = require('path');
 
-const pkgJsonPath = require.resolve('@playwright/mcp/package.json');
-const pkgDir = path.dirname(pkgJsonPath);
-const cliPath = path.join(pkgDir, 'cli.js');
 const args = process.argv.slice(2);
+const packageSpec = args.shift();
+
+const supportedPackages = new Map([
+  ['@playwright/mcp@latest', { name: '@playwright/mcp', bin: 'cli.js' }],
+]);
+
+const target = supportedPackages.get(packageSpec);
+if (!target) {
+  console.error('Unsupported package. Supported: @playwright/mcp@latest');
+  process.exit(1);
+}
+
+const pkgJsonPath = require.resolve(`${target.name}/package.json`);
+const pkgDir = path.dirname(pkgJsonPath);
+const cliPath = path.join(pkgDir, target.bin);
 
 const child = spawn(process.execPath, [cliPath, ...args], {
   stdio: 'inherit',

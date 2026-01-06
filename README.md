@@ -33,7 +33,7 @@ Build procedure (with Playwright MCP)
      --macho-segment-name NODE_SEA
    codesign --force --deep --sign - ./myapp
 
-4) Run as an MCP server (stdio by default):
-   ./myapp
-   ./myapp --help
-   ./myapp --port 8931
+4) Run as an MCP server (npx-style package arg, stdio by default):
+   ./myapp @playwright/mcp@latest
+   ./myapp @playwright/mcp@latest --help
+   ./myapp @playwright/mcp@latest --port 8931
